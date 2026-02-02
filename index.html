@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gen-Z AI 💬</title>
+
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #1b1b3a, #050510);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    header {
+      padding: 20px;
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    #chat {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .msg {
+      max-width: 75%;
+      padding: 14px 18px;
+      border-radius: 18px;
+      animation: pop 0.3s ease;
+      line-height: 1.4;
+    }
+
+    .user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #6a5cff, #00e5ff);
+      color: black;
+      font-weight: 600;
+    }
+
+    .bot {
+      align-self: flex-start;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(6px);
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    footer {
+      padding: 15px;
+      display: flex;
+      gap: 10px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    input {
+      flex: 1;
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    button {
+      padding: 14px 20px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff5cff, #ffa600);
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+
+<header>🤖 Gen-Z AI</header>
+
+<div id="chat">
+  <div class="msg bot">Yo 😎 say something, I’m listening 👀</div>
+</div>
+
+<footer>
+  <input id="input" placeholder="Type something wild…" />
+  <button onclick="send()">Send</button>
+</footer>
+
+<script>
+  const chat = document.getElementById("chat");
+  const input = document.getElementById("input");
+
+  const replies = [
+    "nahhh 💀 that’s crazy",
+    "lowkey facts tho 😭",
+    "bro said WHAT 😳",
+    "I’m cryinggg 😂",
+    "that’s wild fr",
+    "ok but why is that actually real 👀",
+    "ain’t no way 😭😭",
+    "this energy??? unmatched ⚡",
+    "you lowkey cooking 🔥",
+    "say that again but louder 🗣️"
+  ];
+
+  function send() {
+    if (!input.value.trim()) return;
+
+    const userMsg = document.createElement("div");
+    userMsg.className = "msg user";
+    userMsg.textContent = input.value;
+    chat.appendChild(userMsg);
+
+    chat.scrollTop = chat.scrollHeight;
+
+    const text = input.value.toLowerCase();
+    input.value = "";
+
+    setTimeout(() => {
+      const botMsg = document.createElement("div");
+      botMsg.className = "msg bot";
+
+      let reply =
+        text.includes("hi") ? "yo 👋 what’s good?" :
+        text.includes("sad") ? "damn 😔 you good? I got you fr" :
+        text.includes("love") ? "ayo?? 😳 say less" :
+        replies[Math.floor(Math.random() * replies.length)];
+
+      botMsg.textContent = reply;
+      chat.appendChild(botMsg);
+      chat.scrollTop = chat.scrollHeight;
+    }, 600);
+  }
+
+  input.addEventListener("keydown", e => {
+    if (e.key === "Enter") send();
+  });
+</script>
+
+</body>
+</html>
